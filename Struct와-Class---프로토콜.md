@@ -1,3 +1,4 @@
+## 요구사항
 ```
 요구사항에 따라 해당 관련 내용을 조사 및 정리하고,진행 중 새로 배우거나 궁금한 점 정리
 ```
@@ -17,3 +18,37 @@
 4. 프로토콜 확장(Extension):
 - Greetable 프로토콜에 기본 구현을 추가하여 greet() 메서드가 기본적으로 "Hello!"를 반환하도록 하세요.
 - 기본 구현을 사용하지 않고 고유 인사를 반환하는 Alien Struct를 추가로 구현하세요.
+
+
+## 수행 결과
+> 코드
+```swift
+//1. Struct
+struct User {
+    var name: String
+    var age: Int
+}
+//2. Class
+class User {
+    var name: String
+    var age: Int
+}
+//3. Protocol
+protocol Greetable {
+    func greet() -> String
+}
+//4. Extension
+extension Greetable {
+    func greet() -> String {
+        return "Hello!"
+    }
+}
+```
+> 조사 및 블로그 정리
+
+[[SWIFT] 클래스/구조체 #5](https://quarang.tistory.com/21)
+
+[[iOS] - protocol이란?](https://quarang.tistory.com/89)
+
+[[iOS] - protocol을 사용하는 이유](https://quarang.tistory.com/90)
+
