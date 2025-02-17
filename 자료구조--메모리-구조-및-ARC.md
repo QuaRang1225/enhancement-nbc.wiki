@@ -18,7 +18,61 @@
 - weak 키워드를 사용해 순환 참조 문제를 해결하세요.
 - 해결 후, 두 인스턴스가 정상적으로 메모리에서 해제되는지 확인하세요.
 
+> 구현
+
 ```swift
 
+//큐 구현
+struct Queue<T>{
+    private var elements: [T] = []
+    mutating func enqueue(_ element: T) {
+        elements.append(element)
+    }
+    mutating func dequeue() -> T? {
+        return elements.isEmpty ? nil : elements.removeFirst()
+    }
+    func current()->[T]{
+        elements
+    }
+}
+//스택 구현
+struct Stack<T> {
+    private var elements: [T] = []
+    
+    mutating func push(_ element: T) {
+        elements.append(element)
+    }
+    mutating func pop() -> T? {
+        return elements.popLast()
+    }
+    func current()->T?{
+        elements.first
+    }
+}
+//순환 참조 문제
+class Person {
+    var name: String
+    var pet: Pet?
+
+    init(name: String) {
+        self.name = name
+    }
+}
+
+class Pet {
+    var owner: Person?
+}
+
+let person = Person(name: "Alice")
+let pet = Pet()
+
+person.pet = pet
+pet.owner = person // 순환 참조 발생
+
+//순환 참조 해결
+class Pet {
+    weak var owner: Person?
+}
 
 ```
+
