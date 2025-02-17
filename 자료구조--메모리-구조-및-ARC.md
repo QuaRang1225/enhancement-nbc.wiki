@@ -79,4 +79,5 @@ class Pet {
 ```
 
 > 자료조사 및 블로그
+
 [[자료구조] #스택(Stack)](https://quarang.tistory.com/26)
